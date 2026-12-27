@@ -17,24 +17,7 @@
     if (lang === "en") document.documentElement.lang = "en";
   })();
 </script>
-<link rel="stylesheet" href="/static/dads/tokens.css">
-<link rel="stylesheet" href="/static/dads/global.css">
-<link rel="stylesheet" href="/static/dads/heading.css">
-<link rel="stylesheet" href="/static/dads/link.css">
-<link rel="stylesheet" href="/static/dads/button.css">
-<link rel="stylesheet" href="/static/dads/table.css">
-<link rel="stylesheet" href="/static/dads/chip-label.css">
-<link rel="stylesheet" href="/static/dads/notification-banner.css">
-<link rel="stylesheet" href="/static/dads/tab.css">
-<link rel="stylesheet" href="/static/dads/switch-mode.css">
-<link rel="stylesheet" href="/static/dads/menu-list.css">
-<link rel="stylesheet" href="/static/dads/menu-list-box.css">
-<link rel="stylesheet" href="/static/dads/language-selector.css">
-<link rel="stylesheet" href="/static/dads/modal-dialog.css">
-<link rel="stylesheet" href="/static/dads/select.css">
-<link rel="stylesheet" href="/static/dads/input-text.css">
-<link rel="stylesheet" href="/static/dads/progress-indicator.css">
-<link rel="stylesheet" href="/static/dads/description-list.css">
+<link rel="stylesheet" href="/static/lav.css">
 <link rel="stylesheet" href="/static/theme.css">
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -52,11 +35,10 @@
         <button class="dads-switch-mode__option" type="button" role="switch" aria-checked="true" data-js-option data-theme-option="light">
           <span class="dads-switch-mode__label" data-i18n="theme.light">明</span>
         </button>
-        <span class="dads-switch-mode__control" aria-hidden="true">
-          <span class="dads-switch-mode__rail">
-            <span class="dads-switch-mode__thumb"></span>
-          </span>
-        </span>
+        <svg class="dads-switch-mode__control" viewBox="0 0 60 28" width="60" height="28" aria-hidden="true">
+          <rect class="dads-switch-mode__rail" x="7" y="7" width="46" height="14" rx="7" stroke-width="2"/>
+          <circle class="dads-switch-mode__thumb" cx="14" cy="14" r="13" stroke-width="2"/>
+        </svg>
         <button class="dads-switch-mode__option" type="button" role="switch" aria-checked="false" data-js-option data-theme-option="dark">
           <span class="dads-switch-mode__label" data-i18n="theme.dark">暗</span>
         </button>
@@ -332,11 +314,7 @@
   </div>
 </dialog>
 
-<script type="module" src="/static/dads/tab.js"></script>
-<script type="module" src="/static/dads/switch-mode.js"></script>
-<script type="module" src="/static/dads/language-selector.js"></script>
-<script type="module" src="/static/dads/progress-indicator.js"></script>
-<script type="module" src="/static/dads/scroll-shadow.js"></script>
+<script type="module" src="/static/lav.js"></script>
 <script type="module" src="/static/app.js"></script>
 </body>
 </html>

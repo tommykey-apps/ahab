@@ -47,7 +47,7 @@ Docker の `/events` と `/stats` をストリームで読み、Server-Sent Even
 ## 技術方針
 
 - 標準ライブラリのみ。外部モジュールを追加しない
-- フロントはビルド不要。`html/template` + SSE + 素の JavaScript。部品はデジタル庁デザインシステムの HTML 版を `internal/web/static/dads/` に複製、書体と mermaid も同梱
+- フロントはビルド不要。`html/template` + SSE + 素の JavaScript。部品は [lav-dd/lav-css](https://github.com/lav-dd/lav-css) の `dist/lav.css` と `dist/lav.js` を `internal/web/static/` に同梱する。既存の `dads-*` は互換クラス名。書体と mermaid も同梱
 - 状態を持つのは単一の goroutine。他は channel 経由
 - `go:embed` で単一バイナリ。ベースイメージは `scratch`
 
