@@ -495,7 +495,7 @@ function loadMermaid() {
 function cssVar(name) {
   const el = document.createElement("span");
   el.style.color = `var(${name})`;
-  document.body.append(el);
+  document.getElementById("graph").append(el);
   const v = getComputedStyle(el).color;
   el.remove();
   return v;

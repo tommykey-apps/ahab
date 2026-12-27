@@ -93,6 +93,11 @@ func TestIndex_HTMLを返す(t *testing.T) {
 	if res.StatusCode != 200 || !strings.Contains(body, `<html lang="ja">`) {
 		t.Fatalf("%d %q", res.StatusCode, body[:60])
 	}
+	for _, ref := range []string{`href="/static/lav.css"`, `src="/static/lav.js"`, `<svg class="dads-switch-mode__control"`} {
+		if !strings.Contains(body, ref) {
+			t.Errorf("%s が無い", ref)
+		}
+	}
 }
 
 func TestAction_許可外と存在しないコンテナ(t *testing.T) {
@@ -183,7 +188,7 @@ func TestGraph_storeの内容をMermaidで返す(t *testing.T) {
 
 func TestStatic_書体と部品が同梱されている(t *testing.T) {
 	srv, _ := newTestServer(t)
-	for _, p := range []string{"/static/app.js", "/static/dads/tokens.css", "/static/fonts/noto-sans-jp-japanese-400-normal.woff2", "/static/mermaid.min.js"} {
+	for _, p := range []string{"/static/app.js", "/static/lav.css", "/static/lav.js", "/static/LICENSE-lav-css", "/static/THIRD_PARTY_LICENSES.md", "/static/fonts/noto-sans-jp-japanese-400-normal.woff2", "/static/mermaid.min.js"} {
 		if res, _ := do(t, "GET", srv.URL+p); res.StatusCode != 200 {
 			t.Errorf("%s: %d", p, res.StatusCode)
 		}
